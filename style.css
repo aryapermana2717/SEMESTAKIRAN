@@ -1,0 +1,56 @@
+:root{--black:#050505;--navy:#0A192F;--navy2:#112240;--white:#fff;--line:rgba(255,255,255,.22);--serif:'Cormorant Garamond',Georgia,serif}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--black);color:var(--white);font:300 15px/1.7 'Jost',sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{z-index:0}#meteor{z-index:5}
+svg.star{width:1em;height:1em;fill:currentColor}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.1}
+h1{font-size:clamp(46px,14vw,68px)}h2{font-size:34px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:1px solid #fff;outline-offset:4px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border:1px solid var(--line);border-radius:99px;background:rgba(17,34,64,.6);box-shadow:0 0 30px rgba(120,160,255,.18);transition:transform .2s,background .3s}
+.pill:active{transform:scale(.96);background:var(--navy2)}
+
+#welcome{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;text-align:center;background:radial-gradient(circle at 50% 40%,rgba(17,34,64,.75),transparent 70%);transition:opacity 1s,visibility 1s}
+#welcome .big{font-size:54px;animation:pulse 3s ease-in-out infinite;filter:drop-shadow(0 0 14px #9cbcff)}
+@keyframes pulse{50%{transform:scale(1.15) rotate(8deg);opacity:.7}}
+#welcome.gone{opacity:0;visibility:hidden}
+
+#mute{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:8;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:rgba(10,25,47,.7);display:none;place-items:center;font-size:18px}
+#mute.off{opacity:.45}#mute.off::after{content:"";position:absolute;width:26px;height:1px;background:#fff;transform:rotate(-45deg)}
+
+main{position:relative;z-index:1;height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;scrollbar-width:none}
+section{min-height:100%;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 24px 50px;max-width:480px;margin:auto;gap:18px}
+section>*{opacity:0;transform:translateY(14px);transition:opacity 1.2s,transform 1.2s}
+section.show>*{opacity:1;transform:none}
+section.show>:nth-child(2){transition-delay:.4s}section.show>:nth-child(3){transition-delay:.8s}section.show>:nth-child(4){transition-delay:1.2s}
+p{max-width:32ch;opacity:.85}
+.hint{font-size:13px;opacity:.6}
+.down{animation:bob 2s ease-in-out infinite;font-size:20px}
+@keyframes bob{50%{translate:0 8px}}
+
+/* Konstelasi: membentuk huruf K */
+.sky-map{position:relative;width:min(100%,320px);aspect-ratio:4/5}
+.sky-map>svg{position:absolute;inset:0;width:100%;height:100%}
+.sky-map path{stroke:#fff;stroke-width:.5;fill:none;stroke-dasharray:1;stroke-dashoffset:1;opacity:.6;transition:stroke-dashoffset 2.5s ease}
+.sky-map.done path{stroke-dashoffset:0}
+.node{position:absolute;translate:-50% -50%;width:56px;height:56px;font-size:30px;display:grid;place-items:center;animation:pulse 3s ease-in-out infinite}
+.node.open{animation:none;filter:drop-shadow(0 0 10px #a9c4ff) drop-shadow(0 0 4px #fff)}
+
+#pop{position:fixed;inset:0;z-index:9;display:flex;align-items:flex-end;justify-content:center;padding:24px 18px calc(40px + env(safe-area-inset-bottom));background:rgba(5,5,5,.55);opacity:0;visibility:hidden;transition:.4s}
+#pop.on{opacity:1;visibility:visible}
+#card{width:100%;max-width:400px;text-align:center;padding:28px 22px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,var(--navy2),var(--navy));transform:translateY(40px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#pop.on #card{transform:none}
+#card h3{font:italic 400 28px var(--serif);margin:8px 0}
+#card p{margin:0 auto 18px}
+
+.gallery{display:flex;gap:18px;width:calc(100% + 48px);overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 17%;scrollbar-width:none}
+.polaroid{flex:0 0 100%;scroll-snap-align:center;padding:12px 12px 16px;background:rgba(255,255,255,.06);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:6px;box-shadow:0 18px 40px #000}
+.polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--navy2)}
+.polaroid figcaption{font:italic 21px var(--serif);padding-top:12px}
+
+#toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;z-index:11;width:max-content;max-width:90%;font-size:12px;padding:8px 14px;border-radius:12px;background:var(--navy2);opacity:0;pointer-events:none;transition:opacity .4s}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+.kartu{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:4/5;padding:24px;border-radius:18px}
+.kartu span{font-size:56px;text-shadow:0 0 18px #9cbcff}

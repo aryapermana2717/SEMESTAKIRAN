@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Semesta Kiran</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== GANTI LAGU DI SINI: taruh file musik.mp3 di folder yang sama ===== -->
+<audio id="bgm" src="musik.mp3" loop preload="auto"></audio>
+
+<svg width="0" height="0" style="position:absolute"><symbol id="s" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></symbol></svg>
+
+<canvas id="sky"></canvas>
+<canvas id="meteor"></canvas>
+
+<div id="welcome">
+  <svg class="star big"><use href="#s"/></svg>
+  <button class="pill" id="start"><svg class="star"><use href="#s"/></svg>semesta Kiran,silahkan di clik</button>
+</div>
+
+<button id="mute" aria-label="Matikan atau nyalakan musik">♪</button>
+
+<main id="main">
+  <!-- SECTION 1: ucapan utama (edit teks di sini) -->
+  <section>
+    <h1>welcome di semesta Kiran</h1>
+    <p>Dari sekian banyak bintang di langit, ada satu semesta yang hangatnya terasa dekat.</p>
+    <span class="down" aria-hidden="true">↓</span>
+  </section>
+
+  <!-- SECTION 2: konstelasi (isi pesan ada di bagian PESAN di script.js) -->
+  <section>
+    <h2>Rasi bintang Kiran</h2>
+    <p class="hint" id="count">Sentuh keempat bintang</p>
+    <div class="sky-map" id="map">
+      <svg viewBox="0 0 80 100" preserveAspectRatio="none"><path pathLength="1" d="M20 10L20 90M62 12L20 52L64 88"/></svg>
+    </div>
+  </section>
+
+  <!-- SECTION 3: kartu pesan (edit teksnya di sini) -->
+  <section>
+    <h2>Kartu langit</h2>
+    <div class="gallery">
+      <figure class="polaroid kartu"><span>☾</span><figcaption>Bulan</figcaption><p>Tenang, tapi selalu bikin malam terasa lebih ramah.</p></figure>
+      <figure class="polaroid kartu"><span>✦</span><figcaption>Bintang</figcaption><p>Kecil kelihatannya, tapi cahayanya sampai jauh.</p></figure>
+      <figure class="polaroid kartu"><span>☼</span><figcaption>Fajar</figcaption><p>Semoga besok membawa hal baik untukmu.</p></figure>
+    </div>
+    <p class="hint">Geser ke samping</p>
+  </section>
+
+  <!-- SECTION 4: penutup -->
+  <section>
+    <h2>Tetaplah bersinar dan a message from me </h2>
+    <p>enjoyin aja, don't overthinking sama omongan org, Do whatever makes you happy, toh ini hidup kita, bukan hidup mrka, hidup hrus josjis.</p>
+    <button class="pill" id="rain"><svg class="star"><use href="#s"/></svg>Hujan bintang jatuh</button>
+    <button class="hint" id="again">Ulangi Momen</button>
+  </section>
+</main>
+
+<div id="pop" role="dialog" aria-modal="true">
+  <div id="card">
+    <svg class="star" style="font-size:28px"><use href="#s"/></svg>
+    <h3 id="popTitle"></h3>
+    <p id="popText"></p>
+    <button class="pill" id="close">Tutup</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
